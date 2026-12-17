@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 05：Information Gap 資訊差工作單生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <a href="./index.html" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center text-sm">
+            <i class="fa-solid fa-arrow-left mr-2"></i> 返回工作站首頁
+        </a>
+        <span class="text-xs font-semibold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">模組 05 / 基礎核心</span>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-slate-900">Information Gap 資訊差工作單生成器</h1>
+            <p class="text-sm text-slate-500 mt-1">設計 Student A 與 Student B 互補資訊表單，讓學生在真實溝通任務中自然操練目標生詞與句型。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">1. 課文主題或真實溝通情境</label>
+                    <input type="text" id="topicInput" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="例如：週末安排旅遊行程、租屋條件比對、餐廳點餐與飲食禁忌">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">2. 必須融入的目標生詞或語法點</label>
+                    <textarea id="targetInput" rows="3" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="例如：雖然……但是……、除了……以外還……、來不及、預約、預算"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">3. 學習者程度與活動時間</label>
+                    <select id="levelTimeSelect" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="Novice / 入門級（10-15分鐘，提供句型支架與拼音提示）">Novice 入門級（10–15 分鐘，附句型支架）</option>
+                        <option value="Intermediate / 進階級（15-20分鐘，半開放提問，要求完整回應）" selected>Intermediate 進階級（15–20 分鐘，半開放問答）</option>
+                        <option value="Advanced / 高階級（20-25分鐘，需協商、說服或解決衝突）">Advanced 高階級（20–25 分鐘，協商與決策任務）</option>
+                    </select>
+                </div>
+
+                <button onclick="generatePrompt()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition shadow-sm">
+                    <i class="fa-solid fa-table-columns mr-1.5"></i> 生成資訊差工作單提示詞
+                </button>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 p-6 rounded-xl shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Info-Gap Worksheet Prompt</span>
+                    <button onclick="copyText()" id="copyBtn" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded transition">
+                        <i class="fa-regular fa-copy mr-1"></i> 一鍵複製
+                    </button>
+                </div>
+                <textarea id="outputArea" readonly class="w-full flex-1 bg-slate-800 text-slate-200 p-4 rounded-lg text-sm font-mono leading-relaxed focus:outline-none resize-none" placeholder="點擊左側按鈕後，這裡將產出可直接印發的雙人資訊差工作單指令..."></textarea>
+                <div class="mt-4 flex gap-2">
+                    <a href="https://chatgpt.com/" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 ChatGPT 貼上</a>
+                    <a href="https://gemini.google.com/" target="_blank" class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 Gemini 貼上</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generatePrompt() {
+            const topic = document.getElementById('topicInput').value.trim();
+            if (!topic) { alert('請先輸入課文主題或情境！'); return; }
+            const target = document.getElementById('targetInput').value.trim() || '依主題自動搭配核心詞彙與句型';
+            const levelTime = document.getElementById('levelTimeSelect').value;
+
+            const prompt = `你是一位專精於「任務型教學法（TBLT）」與「交際教學法（CLT）」的華語教材設計專家。請為以下主題設計一份「雙人資訊差（Information Gap）課堂工作單」。
+
+【活動主題／情境】：${topic}
+【目標詞彙／語法】：${target}
+【程度與時長】：${levelTime}
+
+【工作單設計規則（請嚴格遵守資訊不對稱原則）】：
+1. **任務目標（Task Goal）**：說明學生兩人一組必須共同完成的具體產出（例如：排出一份雙方都滿意的週末行程表）。
+2. **學生 A 學習單（Student A Sheet）**：設計一張表格或資訊卡，包含「A 已知的資訊」與「A 必須向 B 提問才能填補的空白格（以 \`[ ??? ]\` 標示）」。
+3. **學生 B 學習單（Student B Sheet）**：設計對應的互補表格，包含「B 已知的資訊（恰好能回答 A 的問題）」與「B 必須向 A 提問才能填補的空白格（以 \`[ ??? ]\` 標示）」。**注意：不可直接把答案寫在同一份表格裡，學生必須透過口頭提問與回答才能湊齊完整資訊。**
+4. **口語互動句型提示（Language Support）**：提供提問與回應的實用句型骨架，引導學生使用目標詞彙與語法。
+5. **教師備課與檢核重點**：列出此活動容易卡關的地方與觀察指標。`;
+
+            document.getElementById('outputArea').value = prompt;
+        }
+
+        function copyText() {
+            const out = document.getElementById('outputArea');
+            if (!out.value) return;
+            out.select();
+            navigator.clipboard.writeText(out.value);
+            const btn = document.getElementById('copyBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> 已複製！';
+            setTimeout(() => btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> 一鍵複製', 2000);
+        }
+    </script>
+</body>
+</html>

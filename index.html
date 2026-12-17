@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 輔助華語備課系統 | 數位教學工作站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .tool-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- 頂部導覽列（嚴格遵守匿名規定，無個人資訊） -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-sm">
+                    華
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 tracking-tight">AI 華語智慧備課工作站</h1>
+                    <p class="text-xs text-slate-500">TCSL Intelligent Lesson Prep Suite</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5"></span> 系統運作正常 (8 Modules)
+                </span>
+                <button onclick="toggleModal()" class="text-sm font-medium text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition">
+                    <i class="fa-regular fa-circle-question mr-1"></i> 評測使用指南
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero 區塊 -->
+    <section class="bg-gradient-to-b from-indigo-50/70 to-slate-50 pt-10 pb-8 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold tracking-wide mb-3">
+                多媒體與華語教學・期末專題系統
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4 tracking-tight">
+                從文本分析到課堂活動，一站式完成華語備課
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                整合臺灣華語文能力基準（TBCL）與生成式 AI 提示詞工程，協助華語教師在 5 分鐘內產出高品質生詞簡報、語法講義、資訊差學習單與漢字拆解圖卡。
+            </p>
+        </div>
+    </section>
+
+    <!-- 主內容區 -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        
+        <!-- 區塊一：基礎必備 5 項工具 -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6 border-b border-slate-200 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+                    <h3 class="text-xl font-bold text-slate-900">基礎核心備課模組（必備 5 項）</h3>
+                </div>
+                <span class="text-xs text-slate-500 font-medium">Core Teaching Tools</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 工具 1 -->
+                <a href="./tool1_vocab_ppt.html" class="tool-card block bg-white rounded-xl border border-slate-200 p-6 hover:border-indigo-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 01</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">生詞簡報製作提示詞生成器</h4>
+                    <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                        輸入課文生詞與目標程度，自動生成含詞性、漢語拼音、情境例句與搭配詞的簡報大綱指令。
+                    </p>
+                    <div class="text-indigo-600 text-sm font-medium flex items-center">
+                        啟動工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 工具 2 -->
+                <a href="./tool2_grammar_ppt.html" class="tool-card block bg-white rounded-xl border border-slate-200 p-6 hover:border-indigo-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 02</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">語法點簡報製作提示詞生成器</h4>
+                    <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                        針對目標語法點，結構化產出「語意功能、句型公式、正反例對比、偏誤預警與操練活動」簡報指令。
+                    </p>
+                    <div class="text-indigo-600 text-sm font-medium flex items-center">
+                        啟動工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 工具 3 -->
+                <a href="./tool3_visual_prompt.html" class="tool-card block bg-white rounded-xl border border-slate-200 p-6 hover:border-indigo-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center text-xl">
+                            <i class="fa-regular fa-image"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 03</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">生詞示意表徵圖／影片生成器</h4>
+                    <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                        將抽象或具象華語詞彙轉化為無文字干擾的 AI 繪圖與短影音分鏡提示詞，強化視覺記憶。
+                    </p>
+                    <div class="text-indigo-600 text-sm font-medium flex items-center">
+                        啟動工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 工具 4 -->
+                <a href="./tool4_tbcl_db.html" class="tool-card block bg-white rounded-xl border border-slate-200 p-6 hover:border-indigo-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 04</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">教材分級與詞彙比對資料庫</h4>
+                    <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                        內建文本詞彙難易度快速篩檢，並整合國教院「臺灣華語文能力基準 (TBCL)」官方查詢入口。
+                    </p>
+                    <div class="text-indigo-600 text-sm font-medium flex items-center">
+                        啟動工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 工具 5 -->
+                <a href="./tool5_info_gap.html" class="tool-card block bg-white rounded-xl border border-slate-200 p-6 hover:border-indigo-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-people-arrows"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 05</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Information Gap 資訊差工作單</h4>
+                    <p class="text-sm text-slate-600 mb-4 line-clamp-2">
+                        依據課文主題與目標句型，自動設計 Student A 與 Student B 互補表格與溝通任務學習單。
+                    </p>
+                    <div class="text-indigo-600 text-sm font-medium flex items-center">
+                        啟動工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- 區塊二：進階決勝自創工具（3 項） -->
+        <div>
+            <div class="flex items-center justify-between mb-6 border-b border-slate-200 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-6 bg-amber-500 rounded-full"></span>
+                    <h3 class="text-xl font-bold text-slate-900">進階決勝自創模組（教學痛點解決方案）</h3>
+                </div>
+                <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-semibold">Innovation Suite</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 自創工具 A (第 6 項) -->
+                <a href="./tool6_hanzi_card.html" class="tool-card block bg-white rounded-xl border-2 border-amber-200/80 p-6 hover:border-amber-400 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-bl-lg">
+                        自創亮點 A
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 06</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">漢字部件與字源聯想圖卡生成器</h4>
+                    <p class="text-sm text-slate-600 mb-4">
+                        解決非漢字圈學生記字困難！自動拆解形聲/會意部件、部首意義，並生成圖像記憶口訣。
+                    </p>
+                    <div class="text-amber-700 text-sm font-medium flex items-center">
+                        啟動自創工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 自創工具 B (第 7 項) -->
+                <a href="./tool7_error_clinic.html" class="tool-card block bg-white rounded-xl border-2 border-amber-200/80 p-6 hover:border-amber-400 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-bl-lg">
+                        自創亮點 B
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 07</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">L2 學習者偏誤診斷與改寫器</h4>
+                    <p class="text-sm text-slate-600 mb-4">
+                        貼上外籍生作文病句，AI 自動診斷中介語偏誤原因（如離合詞、把字句），並產出課堂糾錯練習題。
+                    </p>
+                    <div class="text-amber-700 text-sm font-medium flex items-center">
+                        啟動自創工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 自創工具 C (第 8 項) -->
+                <a href="./tool8_culture_roleplay.html" class="tool-card block bg-white rounded-xl border-2 border-amber-200/80 p-6 hover:border-amber-400 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-bl-lg">
+                        自創亮點 C
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600">模組 08</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">臺灣文化情境對話與任務卡生成</h4>
+                    <p class="text-sm text-slate-600 mb-4">
+                        結合夜市、手搖飲、超商等真實生活情境，一鍵生成分級口說腳本與文化差異小貼士。
+                    </p>
+                    <div class="text-amber-700 text-sm font-medium flex items-center">
+                        啟動自創工具 <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁尾（無個人資訊） -->
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+        <p>AI 輔助華語備課系統開發大賽・參賽作品集</p>
+        <p class="text-xs text-slate-400 mt-1">設計理念：以教學法為核心，以生成式 AI 賦能華語教師</p>
+    </footer>
+
+    <!-- 評測指南彈窗 -->
+    <div id="guideModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">📋 互評實測操作說明</h3>
+                <button onclick="toggleModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                <p>1. <strong>匿名聲明</strong>：本系統全站已移除開發者個人資訊，請安心進行盲測。</p>
+                <p>2. <strong>統一文本測試</strong>：點擊任一模組進入後，將老師提供的「統一測試文本」貼入輸入框，選擇對應的學習者程度（如 Novice / Intermediate）。</p>
+                <p>3. <strong>專業設計亮點</strong>：所有工具均內建「臺灣華語文能力基準 (TBCL)」與「交際教學法 (CLT)」底層邏輯，點擊「一鍵複製提示詞」即可貼至 ChatGPT / Claude / Gemini 獲得精準備課素材。</p>
+            </div>
+            <div class="mt-6 text-right">
+                <button onclick="toggleModal()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700">
+                    開始測試系統
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal() {
+            const modal = document.getElementById('guideModal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 07：L2 學習者偏誤診斷與改寫器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <a href="./index.html" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center text-sm">
+            <i class="fa-solid fa-arrow-left mr-2"></i> 返回工作站首頁
+        </a>
+        <span class="text-xs font-semibold bg-rose-100 text-rose-800 px-3 py-1 rounded-full">模組 07 / 自創亮點 B</span>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <div class="mb-6">
+            <div class="inline-block text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded mb-2">解決作文批改與課堂糾錯痛點</div>
+            <h1 class="text-2xl font-bold text-slate-900">L2 學習者偏誤診斷與改寫器</h1>
+            <p class="text-sm text-slate-500 mt-1">貼上學生口語或寫作中的偏誤句，自動分類偏誤類型、解析中介語成因，並生成匿名課堂改錯練習題。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-rose-200 shadow-sm space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">1. 貼上學生寫的病句／偏誤語料（可多句）</label>
+                    <textarea id="errorInput" rows="5" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none" placeholder="例如：&#10;1. 我昨天見面了我的朋友。&#10;2. 他很喜歡吃台灣菜，特別是小籠包跟牛肉麵等。&#10;3. 這本書我已經看了兩天了，可是還沒看完完。"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">2. 糾錯回饋策略（Feedback Strategy）</label>
+                    <select id="feedbackMode" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="引導式提示（先指出偏誤位置與類型，讓學生自己嘗試修改，最後才給正解）" selected>引導式糾錯（先提示位置，培養自我修正）</option>
+                        <option value="完整診斷與自然改寫（直接標示偏誤成因、提供自然母語表達與進階替換句）">完整診斷＋自然母語改寫版</option>
+                    </select>
+                </div>
+
+                <button onclick="generatePrompt()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-lg transition shadow-sm">
+                    <i class="fa-solid fa-stethoscope mr-1.5"></i> 生成偏誤診斷與改寫提示詞
+                </button>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 p-6 rounded-xl shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold text-rose-400 uppercase tracking-wider">Error Clinic Prompt</span>
+                    <button onclick="copyText()" id="copyBtn" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded transition">
+                        <i class="fa-regular fa-copy mr-1"></i> 一鍵複製
+                    </button>
+                </div>
+                <textarea id="outputArea" readonly class="w-full flex-1 bg-slate-800 text-slate-200 p-4 rounded-lg text-sm font-mono leading-relaxed focus:outline-none resize-none" placeholder="點擊左側按鈕後，這裡將產出華語偏誤分析與課堂糾錯活動指令..."></textarea>
+                <div class="mt-4 flex gap-2">
+                    <a href="https://chatgpt.com/" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 ChatGPT 貼上</a>
+                    <a href="https://gemini.google.com/" target="_blank" class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 Gemini 貼上</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generatePrompt() {
+            const errText = document.getElementById('errorInput').value.trim();
+            if (!errText) { alert('請先輸入學生偏誤句！'); return; }
+            const mode = document.getElementById('feedbackMode').value;
+
+            const prompt = `你是一位專精於「漢語中介語分析（Interlanguage Error Analysis）」的華語教學專家。請針對以下 L2 華語學習者的偏誤語料進行診斷，並產出可直接用於課堂教學的回饋與練習內容。
+
+【學生偏誤語料】：
+${errText}
+
+【回饋策略】：${mode}
+
+【請依序輸出以下內容】：
+1. **逐句偏誤診斷表**：針對每一句，列出【原句｜偏誤類型（如：離合詞誤用、語序偏誤、冗餘重複、語體不搭）｜成因分析｜修正建議】。
+2. **課堂匿名改錯搶答題（3題）**：將上述偏誤改寫為適合全班一起討論的「找錯題（Spot the Mistake）」，並附上教師版解析。
+3. **延伸句型強化練習**：針對最常出現的偏誤點，設計 2 題填空練習讓學生鞏固正確用法。`;
+
+            document.getElementById('outputArea').value = prompt;
+        }
+
+        function copyText() {
+            const out = document.getElementById('outputArea');
+            if (!out.value) return;
+            out.select();
+            navigator.clipboard.writeText(out.value);
+            const btn = document.getElementById('copyBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> 已複製！';
+            setTimeout(() => btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> 一鍵複製', 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 03：生詞示意表徵圖／影片生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <a href="./index.html" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center text-sm">
+            <i class="fa-solid fa-arrow-left mr-2"></i> 返回工作站首頁
+        </a>
+        <span class="text-xs font-semibold bg-pink-100 text-pink-700 px-3 py-1 rounded-full">模組 03 / 基礎核心</span>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-slate-900">生詞示意表徵圖／影片生成器</h1>
+            <p class="text-sm text-slate-500 mt-1">解決「抽象動詞/形容詞難用圖片解釋」的痛點，產出無文字干擾的高辨識度教學圖卡與動態短片腳本。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">1. 輸入要視覺化的生詞或情境句子</label>
+                    <input type="text" id="wordInput" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-pink-500 focus:outline-none" placeholder="例如：後悔、打折、迷路、小心翼翼、人山人海">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">2. 媒體產出類型</label>
+                    <select id="mediaType" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="靜態教學圖卡（適用於 Midjourney / Gemini Imagen / DALL-E 3）">靜態教學示意圖 Prompt（圖片）</option>
+                        <option value="動態動作演示短片（適用於 Runway / Kling / Sora 3-5秒循環短片）">動態概念演示短片 Prompt（影片）</option>
+                        <option value="正反對比四格漫畫（透過前後對比突顯詞義差異）">情境對比漫畫腳本（適合抽象詞彙）</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">3. 視覺文化背景與畫風</label>
+                    <select id="artStyle" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="現代臺灣生活場景（例如臺灣超商、街景、珍珠奶茶元素），扁平教育插畫風">現代臺灣生活情境・教育插畫風</option>
+                        <option value="皮克斯 3D 動畫風格，人物表情誇張生動，動作清晰易懂">3D 動畫誇張表情風（最適合情緒/動作詞）</option>
+                        <option value="簡約線條教科書圖示（Clean Vector Textbook Illustration），白底無雜訊">極簡教科書圖示風（白底純淨）</option>
+                    </select>
+                </div>
+
+                <button onclick="generatePrompt()" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 rounded-lg transition shadow-sm">
+                    <i class="fa-solid fa-palette mr-1.5"></i> 生成視覺表徵提示詞
+                </button>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 p-6 rounded-xl shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold text-pink-400 uppercase tracking-wider">Visual Prompt Output</span>
+                    <button onclick="copyText()" id="copyBtn" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded transition">
+                        <i class="fa-regular fa-copy mr-1"></i> 一鍵複製
+                    </button>
+                </div>
+                <textarea id="outputArea" readonly class="w-full flex-1 bg-slate-800 text-slate-200 p-4 rounded-lg text-sm font-mono leading-relaxed focus:outline-none resize-none" placeholder="點擊左側按鈕生成 AI 繪圖／影片提示詞..."></textarea>
+                <div class="mt-4 flex gap-2">
+                    <a href="https://gemini.google.com/" target="_blank" class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 Gemini 直接生圖</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generatePrompt() {
+            const word = document.getElementById('wordInput').value.trim();
+            if (!word) { alert('請輸入生詞！'); return; }
+            const media = document.getElementById('mediaType').value;
+            const style = document.getElementById('artStyle').value;
+
+            const prompt = `請擔任「華語教學多媒體視覺設計師」，為華語生詞「${word}」設計高辨識度的教學視覺表徵提示詞。
+
+【目標生詞】：${word}
+【產出類型】：${media}
+【畫風與文化背景】：${style}
+
+【請輸出以下內容】：
+1. **視覺核心隱喻（中文說明）**：如何用一個「不用看字也能秒懂」的畫面動作或對比，精準傳達「${word}」的詞義？
+2. **英文 AI 生成專用提示詞（English Prompt）**：請寫出可直接貼入 AI 繪圖／影片工具的英文指令，必須包含主體動作、表情、場景細節、光線與構圖，並在最後強制加上 \`--no text, no words, no letters, no watermark\`（避免 AI 生成亂碼漢字干擾教學）。
+3. **課堂看圖說話引導問題（2題）**：老師展示這張圖／影片時，可以問學生的誘導性問題（引導學生自己說出「${word}」）。`;
+
+            document.getElementById('outputArea').value = prompt;
+        }
+
+        function copyText() {
+            const out = document.getElementById('outputArea');
+            if (!out.value) return;
+            out.select();
+            navigator.clipboard.writeText(out.value);
+            const btn = document.getElementById('copyBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> 已複製！';
+            setTimeout(() => btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> 一鍵複製', 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 08：臺灣文化情境對話與任務卡生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <a href="./index.html" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center text-sm">
+            <i class="fa-solid fa-arrow-left mr-2"></i> 返回工作站首頁
+        </a>
+        <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">模組 08 / 自創亮點 C</span>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <div class="mb-6">
+            <div class="inline-block text-xs font-bold text-teal-700 bg-teal-100 px-2.5 py-0.5 rounded mb-2">解決真實生活口說與文化融入痛點</div>
+            <h1 class="text-2xl font-bold text-slate-900">臺灣文化情境對話與任務卡生成器</h1>
+            <p class="text-sm text-slate-500 mt-1">結合臺灣在地生活文化與社交慣例，一鍵生成自然口語對話、文化註記（Culture Notes）與雙人角色扮演任務卡。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-teal-200 shadow-sm space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">1. 選擇或輸入臺灣文化情境</label>
+                    <input type="text" id="sceneInput" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" placeholder="例如：手搖飲點餐（甜度冰塊）、超商繳費與取貨、夜市小吃攤、送禮與收禮禮儀">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">2. 學習者程度</label>
+                    <select id="levelSelect" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="Novice（入門級：高頻生活用語、短句、附完整拼音）">Novice 入門級（生活生存用語）</option>
+                        <option value="Intermediate（進階級：自然口語連接詞、能表達偏好與理由）" selected>Intermediate 進階級（自然互動與說明）</option>
+                        <option value="Advanced（高階級：含蓄委婉表達、文化潛台詞與社交應對）">Advanced 高階級（文化潛台詞與得體應對）</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">3. 文化教學焦點</label>
+                    <select id="cultureFocus" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="日常社交慣例與在地用語（避免生硬教科書腔）" selected>日常社交慣例與在地自然用語</option>
+                        <option value="跨文化差異比較（提醒避免誤解的臺灣文化細節）">跨文化差異比較與文化地雷提醒</option>
+                    </select>
+                </div>
+
+                <button onclick="generatePrompt()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-lg transition shadow-sm">
+                    <i class="fa-solid fa-comments mr-1.5"></i> 生成文化情境對話與任務卡提示詞
+                </button>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 p-6 rounded-xl shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold text-teal-400 uppercase tracking-wider">Culture & Roleplay Prompt</span>
+                    <button onclick="copyText()" id="copyBtn" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded transition">
+                        <i class="fa-regular fa-copy mr-1"></i> 一鍵複製
+                    </button>
+                </div>
+                <textarea id="outputArea" readonly class="w-full flex-1 bg-slate-800 text-slate-200 p-4 rounded-lg text-sm font-mono leading-relaxed focus:outline-none resize-none" placeholder="點擊左側按鈕後，這裡將產出臺灣文化對話腳本與角色扮演任務卡指令..."></textarea>
+                <div class="mt-4 flex gap-2">
+                    <a href="https://chatgpt.com/" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 ChatGPT 貼上</a>
+                    <a href="https://gemini.google.com/" target="_blank" class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 Gemini 貼上</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generatePrompt() {
+            const scene = document.getElementById('sceneInput').value.trim();
+            if (!scene) { alert('請先輸入臺灣文化情境！'); return; }
+            const level = document.getElementById('levelSelect').value;
+            const focus = document.getElementById('cultureFocus').value;
+
+            const prompt = `你是一位兼具「對外華語教學專業」與「跨文化溝通素養」的課程設計者。請圍繞以下臺灣生活文化情境，設計一份「情境對話腳本 ＋ 文化小貼士 ＋ 角色扮演任務卡」。
+
+【情境主題】：${scene}
+【學習者程度】：${level}
+【文化教學焦點】：${focus}
+
+【請輸出以下 4 個部分】：
+1. **情境對話腳本（Dialogue）**：撰寫 8～12 句自然流暢的臺灣華語對話，每句包含【角色｜繁體中文｜漢語拼音】，並標註 3 個關鍵實用詞彙／句型。
+2. **文化小貼士（Culture Notes）**：用淺顯易懂的說明，解析這個情境背後的臺灣生活習慣或文化邏輯，幫助學生「知其然也知其所以然」。
+3. **角色扮演任務卡（Role-Play Task Cards）**：分別寫出 Role A 與 Role B 的身份設定、目標任務與一個「突發狀況（Twist）」，讓學生在課堂上實際演練。
+4. **課堂延伸討論題（2題）**：引導學生比較自己母語文化與臺灣文化的異同。`;
+
+            document.getElementById('outputArea').value = prompt;
+        }
+
+        function copyText() {
+            const out = document.getElementById('outputArea');
+            if (!out.value) return;
+            out.select();
+            navigator.clipboard.writeText(out.value);
+            const btn = document.getElementById('copyBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> 已複製！';
+            setTimeout(() => btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> 一鍵複製', 2000);
+        }
+    </script>
+</body>
+</html>

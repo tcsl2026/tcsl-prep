@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模組 06：漢字部件與字源聯想圖卡生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <a href="./index.html" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center text-sm">
+            <i class="fa-solid fa-arrow-left mr-2"></i> 返回工作站首頁
+        </a>
+        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">模組 06 / 自創亮點 A</span>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <div class="mb-6">
+            <div class="inline-block text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded mb-2">解決 L2 漢字記憶痛點</div>
+            <h1 class="text-2xl font-bold text-slate-900">漢字部件與字源聯想圖卡生成器</h1>
+            <p class="text-sm text-slate-500 mt-1">針對非漢字圈學習者容易「死背筆畫、混淆形近字」的痛點，拆解部件結構、造字理據並生成視覺聯想記憶卡。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-amber-200 shadow-sm space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">1. 輸入想拆解的漢字或詞彙</label>
+                    <input type="text" id="hanziInput" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="例如：休、明、請、想、看、聽、語">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">2. 學習者背景</label>
+                    <select id="learnerBg" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="非漢字圈零起點學習者（需高度圖像聯想與部首功能說明）" selected>非漢字圈零起點（重圖像聯想）</option>
+                        <option value="日韓語母語者（需對比繁體中文與日文漢字/韓字異同）">日／韓語母語者（重繁簡與字形差異對比）</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">3. 記憶策略偏好</label>
+                    <select id="strategySelect" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm">
+                        <option value="故事聯想＋部件拆解（將部件編成生動小故事）">部件拆解＋故事聯想記憶法</option>
+                        <option value="形聲字音義拆解（區分表意部首與表音聲符）">形聲字「意符＋聲符」規律拆解</option>
+                        <option value="形近字辨析卡（列出易混淆字並標出差異處）">形近字防混淆對比卡</option>
+                    </select>
+                </div>
+
+                <button onclick="generatePrompt()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-lg transition shadow-sm">
+                    <i class="fa-solid fa-pen-nib mr-1.5"></i> 生成漢字拆解與記憶圖卡指令
+                </button>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 p-6 rounded-xl shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Hanzi Mnemonic Card Prompt</span>
+                    <button onclick="copyText()" id="copyBtn" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded transition">
+                        <i class="fa-regular fa-copy mr-1"></i> 一鍵複製
+                    </button>
+                </div>
+                <textarea id="outputArea" readonly class="w-full flex-1 bg-slate-800 text-slate-200 p-4 rounded-lg text-sm font-mono leading-relaxed focus:outline-none resize-none" placeholder="點擊左側按鈕後，這裡將產出漢字教學圖卡與 AI 繪圖聯想指令..."></textarea>
+                <div class="mt-4 flex gap-2">
+                    <a href="https://chatgpt.com/" target="_blank" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 ChatGPT 貼上</a>
+                    <a href="https://gemini.google.com/" target="_blank" class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-lg transition">開啟 Gemini 貼上</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generatePrompt() {
+            const hanzi = document.getElementById('hanziInput').value.trim();
+            if (!hanzi) { alert('請先輸入漢字或詞彙！'); return; }
+            const bg = document.getElementById('learnerBg').value;
+            const strategy = document.getElementById('strategySelect').value;
+
+            const prompt = `你是一位專精於「對外漢字教學（TCFL Character Pedagogy）」的教學設計師。請針對以下輸入的漢字／詞彙，為每位字製作一張「漢字部件拆解與記憶圖卡內容」。
+
+【目標漢字／詞彙】：${hanzi}
+【學習者背景】：${bg}
+【記憶策略】：${strategy}
+
+【每張漢字圖卡請包含以下 5 個區塊】：
+1. **字卡標頭**：漢字、注音／漢語拼音、總筆畫數、部首。
+2. **部件拆解（Component Breakdown）**：拆出組成部件與空間結構（如：左右結構、上下結構、半包圍結構）。
+3. **字理與記憶口訣（Mnemonic Story / Rule）**：用簡潔好記的中文或英文說明字源理據或聯想故事，幫助學生快速記住字形與意義。
+4. **常見組詞（2～3個常用詞）**：附上詞彙與拼音。
+5. **視覺化記憶圖提示詞（Image Prompt）**：提供一段英文繪圖指令，讓老師可直接在 AI 生圖工具產出「部件融合畫面」的輔助圖卡（結尾加上 \`--no messy text\`）。`;
+
+            document.getElementById('outputArea').value = prompt;
+        }
+
+        function copyText() {
+            const out = document.getElementById('outputArea');
+            if (!out.value) return;
+            out.select();
+            navigator.clipboard.writeText(out.value);
+            const btn = document.getElementById('copyBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> 已複製！';
+            setTimeout(() => btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> 一鍵複製', 2000);
+        }
+    </script>
+</body>
+</html>
